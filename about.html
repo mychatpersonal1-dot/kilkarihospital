@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Kilkari Hospital - Excellence in Healthcare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --teal: #008081; --gold: #D4AF37; --pink: #F08080; --dark: #1a1a1a; --white: #ffffff; --gray: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--white); color: #444; line-height: 1.6; }
+
+        /* --- Header (Same as Index) --- */
+        header { 
+            background: var(--white); padding: 12px 5%; display: flex; 
+            justify-content: space-between; align-items: center; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 50px; width: 50px; border: 2px solid var(--gold); border-radius: 50%; }
+        .logo-text h1 { font-size: 22px; color: var(--teal); margin: 0; font-weight: 700; }
+        .logo-text p { font-size: 10px; color: var(--gold); text-transform: uppercase; margin: 0; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 15px; }
+        .menu-toggle { display: none; font-size: 24px; color: var(--teal); cursor: pointer; }
+
+        /* --- Sidebar --- */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 300px; height: 100%; background: var(--white); z-index: 2000; transition: 0.4s; padding: 30px 20px; }
+        .sidebar.active { right: 0; }
+        .sidebar-brand { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .sidebar-links a { text-decoration: none; color: var(--dark); font-size: 17px; display: block; padding: 12px 0; border-bottom: 1px solid #f9f9f9; }
+
+        /* --- About Hero Section --- */
+        .about-hero {
+            background: linear-gradient(rgba(0,128,129,0.85), rgba(0,128,129,0.85)), url('https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            height: 40vh; display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+        .about-hero h2 { font-size: 40px; font-weight: 700; }
+
+        /* --- About Content --- */
+        .container { padding: 80px 10%; }
+        .about-row { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-img { flex: 1; min-width: 300px; border-radius: 20px; overflow: hidden; box-shadow: 20px 20px 0px var(--gold); }
+        .about-img img { width: 100%; display: block; }
+        .about-text { flex: 1.2; min-width: 300px; }
+        .about-text h3 { color: var(--teal); font-size: 28px; margin-bottom: 20px; }
+        .about-text p { margin-bottom: 15px; text-align: justify; }
+
+        /* --- Mission & Vision --- */
+        .mission-vision { background: var(--gray); padding: 80px 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .mv-card { background: white; padding: 40px; border-radius: 15px; text-align: center; transition: 0.3s; }
+        .mv-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .mv-card i { font-size: 45px; color: var(--pink); margin-bottom: 20px; }
+        .mv-card h4 { color: var(--teal); font-size: 22px; margin-bottom: 15px; }
+
+        /* --- Footer (Same as Index) --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        footer h4 { color: white; margin-bottom: 20px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 13px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-toggle { display: block; }
+            .container { padding: 50px 5%; }
+            .about-hero h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-box">
+        <img src="logo.jpg" alt="Logo" class="logo-img"> 
+        <div class="logo-text">
+            <h1>Kilkari Hospital</h1>
+            <p>IVF & Laparoscopy Center</p>
+        </div>
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" style="color: var(--teal);">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div style="text-align: right; cursor: pointer;" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+    <div class="sidebar-brand">
+        <img src="logo.jpg" alt="Logo" style="height:60px; border-radius:50%;">
+        <h2>Kilkari Hospital</h2>
+        <p>IVF & Baby Center</p>
+    </div>
+    <ul class="sidebar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+    </ul>
+</div>
+
+<section class="about-hero">
+    <div>
+        <h2>About Kilkari Hospital</h2>
+        <p>Home / About Us</p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="about-row">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" alt="Hospital Building">
+        </div>
+        <div class="about-text">
+            <h3>We Are Dedicated To Your Parenthood Journey</h3>
+            <p>Established with a vision to provide world-class fertility and laparoscopic care, <strong>Kilkari Hospital</strong> has been a beacon of hope for thousands of families. We understand that every patient’s journey is unique, which is why we offer personalized treatment plans tailored to individual needs.</p>
+            <p>Our facility is equipped with state-of-the-art IVF labs and modular operation theaters, ensuring the highest success rates and patient safety. Our team of expert doctors and embryologists work tirelessly to turn your dreams into reality.</p>
+            <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; color: var(--teal); font-weight: 600;">
+                <div><i class="fas fa-check-circle"></i> Advanced IVF Lab</div>
+                <div><i class="fas fa-check-circle"></i> Expert Surgeons</div>
+                <div><i class="fas fa-check-circle"></i> 24/7 Support</div>
+                <div><i class="fas fa-check-circle"></i> Modern Facilities</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mission-vision">
+    <div class="mv-card">
+        <i class="fas fa-eye"></i>
+        <h4>Our Vision</h4>
+        <p>To be the most trusted healthcare provider in fertility and laparoscopic care, recognized globally for clinical excellence and ethical practices.</p>
+    </div>
+    <div class="mv-card">
+        <i class="fas fa-bullseye"></i>
+        <h4>Our Mission</h4>
+        <p>To provide compassionate, high-quality, and affordable medical care using advanced technology to bring the joy of parenthood to every home.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Kilkari Hospital</h4>
+            <p>Bringing happiness and health to families through expert medical care and advanced IVF treatments.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <a href="index.html" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">Home</a>
+            <a href="#" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">Our Doctors</a>
+            <a href="#" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">Privacy Policy</a>
+        </div>
+        <div>
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Main Road, Healthcare Hub, City</p>
+            <p style="margin: 15px 0;"><i class="fas fa-phone"></i> +91 98765 43210</p>
+            <p><i class="fas fa-envelope"></i> info@kilkarihospital.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Kilkari Hospital | All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>

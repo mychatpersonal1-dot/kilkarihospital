@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors | Kilkari Hospital - Meet Our Specialists</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --teal: #008081; --gold: #D4AF37; --pink: #F08080; --dark: #1a1a1a; --white: #ffffff; --gray: #f4f7f7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--gray); color: #444; }
+
+        /* --- Header & Sidebar (Standard Branding) --- */
+        header { 
+            background: var(--white); padding: 12px 5%; display: flex; 
+            justify-content: space-between; align-items: center; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 50px; width: 50px; border: 2px solid var(--gold); border-radius: 50%; }
+        .logo-text h1 { font-size: 22px; color: var(--teal); margin: 0; font-weight: 700; }
+        .logo-text p { font-size: 10px; color: var(--gold); text-transform: uppercase; margin: 0; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 15px; }
+        .menu-toggle { display: none; font-size: 24px; color: var(--teal); cursor: pointer; }
+
+        /* Sidebar Branding */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 300px; height: 100%; background: var(--white); z-index: 2000; transition: 0.4s; padding: 30px 20px; }
+        .sidebar.active { right: 0; }
+        .sidebar-brand { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+
+        /* --- Doctors Hero --- */
+        .doctors-hero {
+            background: linear-gradient(rgba(0,128,129,0.9), rgba(0,128,129,0.9)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            height: 30vh; display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+
+        /* --- Doctors Grid --- */
+        .container { padding: 80px 10%; text-align: center; }
+        .doctor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 50px; }
+        
+        .doctor-card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s;
+            text-align: center; border-bottom: 5px solid var(--gold);
+        }
+        .doctor-card:hover { transform: translateY(-10px); }
+        
+        .doctor-img-box { width: 100%; height: 320px; background: #ddd; overflow: hidden; }
+        .doctor-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .doctor-info { padding: 25px; }
+        .doctor-info h3 { color: var(--teal); font-size: 22px; margin-bottom: 5px; }
+        .doctor-info p.specialty { color: var(--gold); font-weight: 700; font-size: 14px; text-transform: uppercase; margin-bottom: 15px; }
+        .doctor-info p.desc { font-size: 13px; color: #777; line-height: 1.5; margin-bottom: 20px; }
+        
+        .social-links a { color: var(--teal); margin: 0 10px; font-size: 18px; transition: 0.3s; }
+        .social-links a:hover { color: var(--pink); }
+
+        /* --- Footer --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 13px; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-toggle { display: block; }
+            .container { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-box">
+        <img src="logo.jpg" alt="Logo" class="logo-img"> 
+        <div class="logo-text">
+            <h1>Kilkari Hospital</h1>
+            <p>IVF & Laparoscopy Center</p>
+        </div>
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html" style="color: var(--teal);">Doctors</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+    <div style="text-align: right; cursor: pointer;" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+    <div class="sidebar-brand">
+        <img src="logo.jpg" alt="Logo" style="height:60px; border-radius:50%; margin-bottom:10px;">
+        <h2 style="color: var(--teal); font-size: 20px;">Kilkari Hospital</h2>
+        <p style="font-size: 10px; color: var(--gold);">Expert Medical Team</p>
+    </div>
+    <ul style="list-style: none; margin-top: 20px;">
+        <li><a href="index.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">Home</a></li>
+        <li><a href="about.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">About Us</a></li>
+        <li><a href="services.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">Services</a></li>
+        <li><a href="doctors.html" style="text-decoration:none; color:var(--teal); display:block; padding:15px 0; font-weight:bold;">Our Doctors</a></li>
+    </ul>
+</div>
+
+<section class="doctors-hero">
+    <div>
+        <h2 style="font-size: 40px;">Our Expert Doctors</h2>
+        <p>Experienced Specialists Dedicated to Your Health</p>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="color: var(--teal); font-size: 32px;">Meet Our Specialists</h2>
+    <div style="width: 60px; height: 3px; background: var(--gold); margin: 15px auto;"></div>
+    
+    <div class="doctor-grid">
+        
+        <div class="doctor-card">
+            <div class="doctor-img-box">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="Doctor">
+            </div>
+            <div class="doctor-info">
+                <h3>Dr. Rajesh Sharma</h3>
+                <p class="specialty">Senior IVF Specialist</p>
+                <p class="desc">Over 15 years of experience in reproductive medicine and advanced IVF techniques.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-img-box">
+                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="Doctor">
+            </div>
+            <div class="doctor-info">
+                <h3>Dr. Anjali Verma</h3>
+                <p class="specialty">Laparoscopic Surgeon</p>
+                <p class="desc">Expert in minimally invasive surgeries and high-risk pregnancy management.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctor-card">
+            <div class="doctor-img-box">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Doctor">
+            </div>
+            <div class="doctor-info">
+                <h3>Dr. Vikram Singh</h3>
+                <p class="specialty">Consultant Gynecologist</p>
+                <p class="desc">Dedicated to providing compassionate maternity care and women's wellness services.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4 style="color:white">Kilkari Hospital</h4>
+            <p>Providing the best-in-class medical care with a team of highly qualified and experienced doctors.</p>
+        </div>
+        <div>
+            <h4 style="color:white">Quick Links</h4>
+            <p><a href="index.html" style="color:#bbb; text-decoration:none">Home</a></p>
+            <p><a href="services.html" style="color:#bbb; text-decoration:none">Services</a></p>
+            <p><a href="contact.html" style="color:#bbb; text-decoration:none">Contact</a></p>
+        </div>
+        <div>
+            <h4 style="color:white">Emergency</h4>
+            <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+            <p><i class="fas fa-envelope"></i> help@kilkarihospital.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Kilkari Hospital | Expert Care You Can Trust.
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>

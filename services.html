@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Kilkari Hospital - Advanced Medical Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --teal: #008081; --gold: #D4AF37; --pink: #F08080; --dark: #1a1a1a; --white: #ffffff; --light-teal: #e6f2f2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--white); color: #444; scroll-behavior: smooth; }
+
+        /* --- Header & Navigation --- */
+        header { 
+            background: var(--white); padding: 12px 5%; display: flex; 
+            justify-content: space-between; align-items: center; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 50px; width: 50px; border: 2px solid var(--gold); border-radius: 50%; }
+        .logo-text h1 { font-size: 22px; color: var(--teal); margin: 0; font-weight: 700; }
+        .logo-text p { font-size: 10px; color: var(--gold); text-transform: uppercase; margin: 0; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 15px; }
+        .menu-toggle { display: none; font-size: 24px; color: var(--teal); cursor: pointer; }
+
+        /* --- Sidebar --- */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 300px; height: 100%; background: var(--white); z-index: 2000; transition: 0.4s; padding: 30px 20px; }
+        .sidebar.active { right: 0; }
+        .sidebar-brand { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .sidebar-links a { text-decoration: none; color: var(--dark); font-size: 17px; display: block; padding: 12px 0; border-bottom: 1px solid #f9f9f9; }
+
+        /* --- Services Hero --- */
+        .services-hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            height: 40vh; display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+        .services-hero h2 { font-size: 42px; font-weight: 700; }
+
+        /* --- Services Grid --- */
+        .container { padding: 80px 8%; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        
+        .service-card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s;
+            border: 1px solid #eee; position: relative;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        
+        .service-img { width: 100%; height: 220px; object-fit: cover; }
+        .service-info { padding: 30px; }
+        .service-info i { font-size: 35px; color: var(--gold); margin-bottom: 15px; display: block; }
+        .service-info h3 { color: var(--teal); font-size: 24px; margin-bottom: 15px; }
+        .service-info p { font-size: 14px; line-height: 1.6; color: #666; margin-bottom: 20px; }
+        
+        .btn-more { 
+            text-decoration: none; color: var(--teal); font-weight: 700; 
+            font-size: 14px; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-more:hover { color: var(--pink); }
+
+        /* --- Emergency Call Section --- */
+        .emergency-banner {
+            background: var(--teal); color: white; padding: 60px 5%; text-align: center; margin-top: 50px;
+        }
+        .emergency-banner h3 { font-size: 30px; margin-bottom: 15px; }
+        .btn-call { 
+            background: var(--gold); color: white; padding: 12px 30px; 
+            border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 15px;
+        }
+
+        /* --- Footer --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 13px; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-toggle { display: block; }
+            .services-hero h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-box">
+        <img src="logo.jpg" alt="Logo" class="logo-img"> 
+        <div class="logo-text">
+            <h1>Kilkari Hospital</h1>
+            <p>IVF & Laparoscopy Center</p>
+        </div>
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html" style="color: var(--teal);">Services</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+    <div style="text-align: right; cursor: pointer;" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+    <div class="sidebar-brand">
+        <img src="logo.jpg" alt="Logo" style="height:60px; border-radius:50%; margin-bottom:10px;">
+        <h2 style="color: var(--teal); font-size: 20px;">Kilkari Hospital</h2>
+        <p style="font-size: 10px; color: var(--gold);">IVF & Baby Center</p>
+    </div>
+    <ul class="sidebar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+    </ul>
+</div>
+
+<section class="services-hero">
+    <div>
+        <h2>Our Medical Services</h2>
+        <p style="color: var(--gold);">Comprehensive Healthcare Excellence</p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="services-grid">
+        
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" class="service-img">
+            <div class="service-info">
+                <i class="fas fa-baby-carriage"></i>
+                <h3>IVF & Infertility</h3>
+                <p>Equipped with an advanced embryology lab, we offer IVF, ICSI, and IUI treatments with personalized care to ensure the highest success rates for aspiring parents.</p>
+                <a href="#" class="btn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118" class="service-img">
+            <div class="service-info">
+                <i class="fas fa-microscope"></i>
+                <h3>Laparoscopic Surgery</h3>
+                <p>Specializing in minimally invasive surgeries (Keyhole surgery) for rapid recovery, less pain, and shorter hospital stays for complex gynecological issues.</p>
+                <a href="#" class="btn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" class="service-img">
+            <div class="service-info">
+                <i class="fas fa-female"></i>
+                <h3>Maternity Care</h3>
+                <p>Complete pregnancy care from pre-conception counseling to postnatal support. Our labor suits are designed for comfort and safety of both mother and child.</p>
+                <a href="#" class="btn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118" class="service-img">
+            <div class="service-info">
+                <i class="fas fa-heartbeat"></i>
+                <h3>Neonatal ICU (NICU)</h3>
+                <p>24/7 intensive care for newborns who need special medical attention, managed by expert neonatologists and high-end life support systems.</p>
+                <a href="#" class="btn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" class="service-img">
+            <div class="service-info">
+                <i class="fas fa-flask"></i>
+                <h3>Diagnostic Lab</h3>
+                <p>Full-service pathology and radiology department providing accurate and quick reports for blood tests, hormones, and ultrasound imaging.</p>
+                <a href="#" class="btn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="emergency-banner">
+    <h3>Need Emergency Medical Help?</h3>
+    <p>Our specialists are available 24/7 for urgent consultations and procedures.</p>
+    <a href="tel:+919876543210" class="btn-call"><i class="fas fa-phone-alt"></i> Call Now: +91 98765 43210</a>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4 style="color:white">Kilkari Hospital</h4>
+            <p>Bringing advanced healthcare and the joy of parenthood through technology and compassion.</p>
+        </div>
+        <div>
+            <h4 style="color:white">Services</h4>
+            <p>IVF Treatment</p>
+            <p>Laparoscopy</p>
+            <p>Maternity</p>
+        </div>
+        <div>
+            <h4 style="color:white">Address</h4>
+            <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Main Road, Healthcare Hub, City</p>
+            <p><i class="fas fa-envelope" style="color:var(--gold)"></i> info@kilkarihospital.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Kilkari Hospital | Professional Healthcare Services.
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>

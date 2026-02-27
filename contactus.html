@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Kilkari Hospital - We Are Here to Help</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --teal: #008081; --gold: #D4AF37; --pink: #F08080; --dark: #1a1a1a; --white: #ffffff; --gray: #f9f9f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--white); color: #444; }
+
+        /* --- Header (Standard) --- */
+        header { 
+            background: var(--white); padding: 12px 5%; display: flex; 
+            justify-content: space-between; align-items: center; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 50px; width: 50px; border: 2px solid var(--gold); border-radius: 50%; }
+        .logo-text h1 { font-size: 22px; color: var(--teal); margin: 0; font-weight: 700; }
+        .logo-text p { font-size: 10px; color: var(--gold); text-transform: uppercase; margin: 0; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 15px; transition: 0.3s; }
+        nav a:hover { color: var(--teal); }
+        .menu-toggle { display: none; font-size: 24px; color: var(--teal); cursor: pointer; }
+
+        /* --- Sidebar (Standard) --- */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 300px; height: 100%; background: var(--white); z-index: 2000; transition: 0.4s; padding: 30px 20px; }
+        .sidebar.active { right: 0; }
+        .sidebar-brand { text-align: center; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+
+        /* --- Contact Page Content --- */
+        .contact-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover; background-position: center;
+            height: 35vh; display: flex; align-items: center; justify-content: center; color: white; text-align: center;
+        }
+
+        .contact-wrapper { padding: 80px 10%; display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        
+        .contact-info-card { background: var(--teal); color: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,128,129,0.3); }
+        .contact-info-card h3 { font-size: 24px; margin-bottom: 25px; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 5px; }
+        .info-item { display: flex; gap: 15px; margin-bottom: 30px; align-items: flex-start; }
+        .info-item i { font-size: 20px; color: var(--gold); margin-top: 5px; }
+        .info-item p { font-size: 15px; line-height: 1.4; }
+
+        .contact-form-card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        .contact-form-card h3 { color: var(--teal); margin-bottom: 30px; font-size: 26px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); }
+        .btn-send { background: var(--gold); color: white; padding: 15px 40px; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        .btn-send:hover { background: var(--teal); transform: translateY(-3px); }
+
+        /* --- Map Section --- */
+        .map-section { width: 100%; height: 400px; background: #eee; }
+
+        /* --- Footer (Standard) --- */
+        footer { background: var(--dark); color: #bbb; padding: 60px 5% 20px; margin-top: 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 13px; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .contact-hero h2 { font-size: 32px; }
+        }
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .menu-toggle { display: block; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-wrapper { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo-box">
+        <img src="logo.jpg" alt="Logo" class="logo-img"> 
+        <div class="logo-text">
+            <h1>Kilkari Hospital</h1>
+            <p>IVF & Laparoscopy Center</p>
+        </div>
+    </a>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contactus.html" style="color: var(--teal);">Contact</a></li>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </nav>
+</header>
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="sidebar" id="sidebar">
+    <div style="text-align: right; cursor: pointer;" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+    <div class="sidebar-brand" style="text-align: center;">
+        <img src="logo.jpg" alt="Logo" style="height:60px; border-radius:50%; margin-bottom:10px; border:2px solid var(--gold);">
+        <h2 style="color: var(--teal); font-size: 20px;">Kilkari Hospital</h2>
+    </div>
+    <ul style="list-style: none; margin-top: 20px;">
+        <li><a href="index.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">Home</a></li>
+        <li><a href="about.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">About Us</a></li>
+        <li><a href="services.html" style="text-decoration:none; color:var(--dark); display:block; padding:15px 0; border-bottom:1px solid #eee;">Services</a></li>
+        <li><a href="contactus.html" style="text-decoration:none; color:var(--teal); display:block; padding:15px 0; font-weight:bold;">Contact</a></li>
+    </ul>
+</div>
+
+<section class="contact-hero">
+    <div>
+        <h2 style="font-size: 45px;">Get In Touch</h2>
+        <p>Home / Contact Us</p>
+    </div>
+</section>
+
+<section class="contact-wrapper">
+    <div class="contact-info-card">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+                <p><strong>Our Location:</strong><br>123 Medical Center Road, Opposite City Park, Health Hub, 400001</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+                <p><strong>Phone Numbers:</strong><br>+91 98765 43210<br>+91 011 2345 6789</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+                <p><strong>Email Address:</strong><br>info@kilkarihospital.com<br>support@kilkari.com</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div>
+                <p><strong>Working Hours:</strong><br>OPD: 10:00 AM - 08:00 PM<br>Emergency: 24/7 Open</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-form-card">
+        <h3>Send Us A Message</h3>
+        <form id="contactForm">
+            <div class="form-row">
+                <div class="form-group"><input type="text" placeholder="Your Name" required></div>
+                <div class="form-group"><input type="email" placeholder="Your Email" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                <div class="form-group"><input type="text" placeholder="Subject"></div>
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="How can we help you?" style="margin-bottom: 25px;"></textarea>
+            </div>
+            <button type="submit" class="btn-send">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<section class="map-section">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.565725345747!2d77.227321!3d28.612912!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM2JzQ2LjUiTiA3N8KwMTMnMzguNCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4 style="color:white">Kilkari Hospital</h4>
+            <p>Your partner in health and parenthood. Dedicated to clinical excellence and patient care.</p>
+        </div>
+        <div>
+            <h4 style="color:white">Links</h4>
+            <a href="index.html" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">Home</a>
+            <a href="about.html" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">About Us</a>
+            <a href="#" style="color:#bbb; text-decoration:none; display:block; margin-bottom:10px;">Our Services</a>
+        </div>
+        <div>
+            <h4 style="color:white">Social Media</h4>
+            <div style="font-size: 20px;">
+                <i class="fab fa-facebook-f" style="margin-right:15px; cursor:pointer"></i>
+                <i class="fab fa-instagram" style="margin-right:15px; cursor:pointer"></i>
+                <i class="fab fa-whatsapp" style="cursor:pointer"></i>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Kilkari Hospital | Caring for Generations.
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').classList.toggle('active');
+    }
+    document.getElementById('contactForm').onsubmit = (e) => {
+        e.preventDefault();
+        alert('Message Sent Successfully! We will contact you soon.');
+    };
+</script>
+
+</body>
+</html>
